@@ -495,3 +495,14 @@ Every mention of Agos across the site now says the same two things — memory la
 
 - **package-lock.json:** `npm audit fix` bumped the transitive dev dependency `brace-expansion` from 2.1.0 to 2.1.7 (via `elocuent` → `glob` → `minimatch`), clearing the high-severity DoS advisory (vulnerable `>=2.0.0 <2.1.2`). No `package.json` change; `npm audit` now reports 0 vulnerabilities. Nothing the live site loads is affected — this is a dev-only tooling dependency.
 - **Lockfile catch-up:** the same `npm audit fix` run also added `@napi-rs/canvas` (0.1.100), `pdfjs-dist` (4.10.38), and `playwright` (1.63.0) to `package-lock.json`. All three were already declared as devDependencies in `package.json` but missing from the lockfile, so it had drifted; it now matches the manifest.
+
+### Wurl role added; Agos ended; Diginetica renamed; CSE 258 rec-sys project added
+
+- **Wurl:** new top experience — Data Science Intern, Remote, Nov 2026–present, "Entity resolution for FAST and live TV streaming." Blurb only, no bullets yet, per the user.
+- **Agos:** end date set to Oct 2026; bullets moved to past tense. Blurb unchanged.
+- **Homepage header:** `PROFILE.shortBio` now leads with Wurl and the scope "recommender systems, agentic frameworks, reinforcement learning, and applied machine learning". `PROFILE.currently` and the no-JS fallback read "Entity resolution for streaming TV at Wurl · MS Data Science at UCSD"; stamp "Dec 2026".
+- **About bio:** three paragraphs — the same scope line, one sentence on the Wurl entity-resolution work, and a closing paragraph covering Agos (process-mining benchmark) and IDX (7.74% MdAPE price model).
+- **Diginetica → "Next-Item Prediction with GNNs":** blurb and description rewritten around next-item prediction and the leakage audit, with the leak-fixed numbers from the repo README (Novel Recall@10 XGBoost 0.174 vs. hetGNN 0.103; the pre-fix 0.213 GNN result was a seconds-resolution clock leak). Session conversion is now a one-line secondary task. Title and blurb are editorial fields the sync never touches.
+- **New project: Cross-Category Recommendation on Amazon Reviews** (`amazon_cross_category_rec`, CSE 258 Assignment 2, graduate, linked under the M.S. entry). Describes only completed work — the 36.9M-review / 2.22M-item pipeline and the EDA findings — and marks baselines and image embeddings as in progress. Repo is private at time of writing; the user is making it public, so the GitHub link 404s until then. Description, url, and skills locked.
+- Bumped the `site.js?v=` cache-bust from 16 to 17.
+- Verified in Chromium: new hero and Currently bar, About bio and the Wurl / Agos cards (Agos Aug–Oct 2026), and both project cards on the projects page. Only console errors are the pre-existing Now-widget CORS failures on localhost.

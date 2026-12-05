@@ -49,9 +49,9 @@ export const PROFILE = {
       "fit": "contain"
     }
   ],
-  "bio": "I'm an AI Engineer at **Agos** and an M.S. Data Science student at **UC San Diego**, working across agentic frameworks, reinforcement learning, AI evaluation, and applied machine learning.\n\nAt Agos I'm building an evaluation benchmark for process mining from screen recordings. A multimodal pipeline reads video, browser, and accessibility evidence and tries to recover the business process behind it. Its ground truth comes from a multi-agent synthetic-data pipeline, and a deterministic scorer grades each run blind against it, crediting only claims the evidence supports and scoring abstention separately from error.\n\nBefore Agos I was at **IDX Exchange**, where I built streaming ETL and an XGBoost model for California home prices that held a 7.74% median error on 200K+ listings across scheduled retrains.",
-  "shortBio": "AI Engineer at **Agos** and M.S. Data Science student at **UC San Diego**. Working across agentic frameworks, reinforcement learning, AI evaluation, and applied machine learning.",
-  "currently": "Process mining from screen recordings at **Agos** · MS Data Science at **UCSD**"
+  "bio": "I'm a Data Science Intern at **Wurl** and an M.S. Data Science student at **UC San Diego**, working across recommender systems, agentic frameworks, reinforcement learning, and applied machine learning.\n\nAt Wurl I work on entity resolution for FAST and live TV streaming: recognizing when records from different sources describe the same content.\n\nBefore Wurl I was an AI Engineer at **Agos**, where I built an evaluation benchmark for process mining from screen recordings. Before that I was at **IDX Exchange**, building streaming ETL and an XGBoost model for California home prices that held a 7.74% median error on 200K+ listings across scheduled retrains.",
+  "shortBio": "Data Science Intern at **Wurl** and M.S. Data Science student at **UC San Diego**. Working across recommender systems, agentic frameworks, reinforcement learning, and applied machine learning.",
+  "currently": "Entity resolution for streaming TV at **Wurl** · MS Data Science at **UCSD**"
 };
 
 
@@ -131,16 +131,33 @@ export const CATEGORIES = {
 // Experiences — Work, Research, Internship, Education entries that drive /about
 export const EXPERIENCES = [
   {
+    "id": "wurl",
+    "category": "work",
+    "title": "Data Science Intern",
+    "org": "Wurl",
+    "location": "Remote",
+    "start": "2026-11",
+    "end": null,
+    "blurb": "Entity resolution for FAST and live TV streaming.",
+    "bullets": [],
+    "skills": [
+      "Python",
+      "Entity resolution",
+      "Streaming TV"
+    ],
+    "projectIds": []
+  },
+  {
     "id": "agos",
     "category": "work",
     "title": "AI Engineer",
     "org": "Agos",
     "location": "San Francisco, CA",
     "start": "2026-08",
-    "end": null,
+    "end": "2026-10",
     "blurb": "An evaluation benchmark for process mining from screen recordings: can a model watch work being done and recover the business process behind it, accurately and provably enough that the score means something?",
     "bullets": [
-      "Building an evaluation benchmark for process mining from screen recordings: a multimodal pipeline over video, browser, and accessibility evidence that recovers a business process, scored blind under a six-way evidence-lane ablation.",
+      "Built an evaluation benchmark for process mining from screen recordings: a multimodal pipeline over video, browser, and accessibility evidence that recovers a business process, scored blind under a six-way evidence-lane ablation.",
       "Engineered a multi-agent synthetic-data pipeline: blinded agents author seeded cases that separate agents execute against sandboxed mock surfaces, yielding recordings with derived, digest-chained ground truth.",
       "Built a deterministic scoring harness (no model calls, byte-identical reports) that grades a run by matching the reconstructed process against sealed ground truth, crediting only supported claims and distinguishing abstention from error."
     ],
@@ -249,6 +266,7 @@ export const EXPERIENCES = [
       "Statistics"
     ],
     "projectIds": [
+      "amazon-cross-category-rec",
       "ecommerce-intent"
     ]
   },
@@ -338,6 +356,40 @@ export const EXPERIENCES = [
 
 // PROJECTS_AUTO_START
 export const PROJECTS = [
+  {
+    "id": "amazon-cross-category-rec",
+    "title": "Cross-Category Recommendation on Amazon Reviews",
+    "category": "graduate",
+    "experienceId": "msdsc",
+    "course": "CSE 258",
+    "date": "2026-12",
+    "image": null,
+    "blurb": "Can taste in one Amazon category predict what a user likes in another when the catalogs share no items? Tests whether product-image (VLM) embeddings carry that transfer better than text, on 36.9M reviews and 2.22M items. In progress.",
+    "description": "CSE 258 Assignment 2, in progress. Item-ID recommenders cannot transfer across categories whose catalogs share no items, but content embeddings can; the project asks which content carries the transfer — product images (VLM embeddings), text (titles, descriptions, reviews), or both — and for which category pairs. Prior work on Amazon (UniSRec, Recformer, BLaIR) does this with text; the open angle here is images. Built a reproducible pipeline over the Amazon Reviews 2023 0-core ratings and item metadata for five categories (Video Games, Toys and Games, Movies and TV, CDs and Vinyl, Software): 36.9M reviews on 2.22M items, with the item set defined by metadata, Prime Video streaming listings excluded because they lack usable content, and shared placeholder images flagged so they count as no image. EDA established that every ordered source-to-target pair has at least 5.8K users with five or more source reviews before their first target review (up to 47K for Toys → Video Games); that ID models are weakest exactly where content helps, with 54–76% of items under five reviews and 18–27% of 2022 reviews on newly listed items; and that real product images cover 97–99.6% of items, tail and cold items included, while text coverage is uneven. Next: a fixed temporal evaluation protocol, popularity, SASRec, and BLaIR baselines, then CLIP/SigLIP image embeddings, scored by full-ranking Recall and NDCG@K broken down by item popularity and category pair with paired bootstrap confidence intervals.",
+    "skills": [
+      "python",
+      "recommender systems",
+      "cross-domain recommendation",
+      "cold start",
+      "multimodal embeddings",
+      "vision-language models",
+      "clip",
+      "text embeddings",
+      "pandas",
+      "parquet",
+      "exploratory data analysis",
+      "evaluation design",
+      "uv"
+    ],
+    "url": null,
+    "repo": "amazon_cross_category_rec",
+    "lastCommit": "2026-12-05",
+    "lockedFields": [
+      "description",
+      "url",
+      "skills"
+    ]
+  },
   {
     "id": "offline-policy-optimization",
     "title": "Offline Policy Optimization for Chatbot Responses",
@@ -590,7 +642,7 @@ export const PROJECTS = [
   },
   {
     "id": "diginetica-ecomm",
-    "title": "Diginetica: GNN vs. Flat Ranker for Session Recommendation",
+    "title": "Next-Item Prediction with GNNs",
     "category": "personal",
     "experienceId": null,
     "course": null,
@@ -601,8 +653,8 @@ export const PROJECTS = [
       "url",
       "skills"
     ],
-    "blurb": "Fair, slice-aware comparison of a heterogeneous GNN against a tuned XGBoost ranker on Diginetica (CIKM Cup 2016). A relational-time leakage audit overturned an apparent GNN win — the honest result is that the flat ranker wins every slice.",
-    "description": "Built an end-to-end relational deep learning pipeline on the Diginetica (CIKM Cup 2016) e-commerce logs, using RelBench to convert the relational database into a heterogeneous graph — 8 node types (items, sessions, users plus view/query/click/queried-item/purchase events) and 22 edge types over 11 foreign-key relations. Engineered an `abs_time` event clock at microsecond resolution by folding intra-session millisecond offsets into the event date, enabling time-aware neighbor sampling that admits only neighbors strictly earlier than a per-row seed time so the receptive field never peeks at the future. Defined two tasks: session-conversion entity classification (binary, ~4% positive rate, AUPRC/AUROC) and next-item link prediction via intra-session leave-last-out on 218K sessions. The GNN is a two-tower heterogeneous GraphSAGE encoder (HeteroEncoder + temporal encoder) splitting into session and item towers scored by dot product, trained with sampled-softmax over in-batch and pool negatives. It is compared against an XGBoost LambdaRank ranker (`rank:ndcg`) over anchor-based 1-hop features — co-view, co-purchase, transition, category, popularity, price, is_repeat. A shared per-row candidate pool (co-view + transition + co-purchase + category + popularity backfill, built on train statistics only) lets both models rank the identical set, isolating ranking quality from candidate recall, with Optuna sweeps (persistent SQLite, median pruning) tuning both on Novel Recall@10. Evaluation decomposes Recall@10, NDCG@10, and MRR across slices — Repeat/Novel, popularity (Head/Torso/Tail), and session length — through a single masked `task.evaluate` code path, alongside structural ablations on hop depth, item-feature capacity, and scoring head (pooled dot vs. maxpool vs. ColBERT-style late interaction).",
+    "blurb": "Heterogeneous GNN vs. a tuned XGBoost ranker for next-item prediction on 218K Diginetica sessions. A leakage audit traced an apparent GNN win (Recall@10 0.213 vs. 0.174) to a timestamp-resolution label leak; on the clean graph XGBoost wins every slice, novel items included (0.174 vs. 0.103).",
+    "description": "Asked whether a graph neural network learning directly from relational structure beats a flat ranker at next-item prediction on the Diginetica (CIKM Cup 2016) e-commerce logs. RelBench converts the relational database into a heterogeneous graph — 8 node types (items, sessions, users, plus view, query, click, queried-item, and purchase events) and 22 edge types over 11 foreign-key relations. The task is intra-session leave-last-out on 218K sessions: given a session prefix, rank the next item viewed. The GNN is a two-tower heterogeneous GraphSAGE encoder with a temporal encoder, scoring session against item by dot product and trained with sampled softmax over in-batch and pool negatives. It is compared against an XGBoost LambdaRank ranker over anchor-based 1-hop features (co-view, co-purchase, transition, category, popularity, price, is_repeat). Both models rank an identical shared candidate pool built on train statistics only, so ranking quality is isolated from candidate recall; Optuna tunes both on Novel Recall@10, and Recall@10, NDCG@10, and MRR are decomposed by Repeat/Novel, popularity (Head/Torso/Tail), and session length through a single evaluation path. The first version reported a GNN win on the novel-item slice (Recall@10 0.213 vs. 0.174). A relational-time leakage audit traced it to the event clock: materialized at seconds resolution, a session's held-out last view could share a timestamp with its prefix and enter the GNN's time-aware receptive field, so the model was effectively shown the answer. Rebuilding the clock at microsecond resolution, seeding each row at its last-prefix time, and re-tuning on the clean graph erased the win — XGBoost now leads every slice, including Novel (Recall@10 0.174 vs. 0.103, NDCG@10 0.083 vs. 0.048). The honest negative matches the CIKM Cup 2016 winners, whose ensemble also leaned on flat repeat-behaviour features; the durable contribution is the fair, slice-aware protocol and the audit that caught the leak. A secondary session-conversion classification task (≈4% positive rate, AUPRC/AUROC) uses the same graph.",
     "skills": [
       "python",
       "jupyter",

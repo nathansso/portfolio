@@ -506,3 +506,10 @@ Every mention of Agos across the site now says the same two things — memory la
 - **New project: Cross-Category Recommendation on Amazon Reviews** (`amazon_cross_category_rec`, CSE 258 Assignment 2, graduate, linked under the M.S. entry). Describes only completed work — the 36.9M-review / 2.22M-item pipeline and the EDA findings — and marks baselines and image embeddings as in progress. Repo is private at time of writing; the user is making it public, so the GitHub link 404s until then. Description, url, and skills locked.
 - Bumped the `site.js?v=` cache-bust from 16 to 17.
 - Verified in Chromium: new hero and Currently bar, About bio and the Wurl / Agos cards (Agos Aug–Oct 2026), and both project cards on the projects page. Only console errors are the pre-existing Now-widget CORS failures on localhost.
+
+### ARTie card rewritten; homepage title names the Wurl role
+
+- **ARTie (`ats-resume`):** the card still described the retired web app (React/FastAPI, LangGraph, Supabase, epsilon-greedy planner). Blurb, description, and skills now match the repo today: a Claude Code / Codex plugin backed by a local MCP server, where the agent drafts edits and ARTie's deterministic gates refuse anything not backed by evidence in the knowledge graph, against a set rule, or over one page; Tectonic PDF rendering, versioned history, SQLite store, no model calls of its own. Title tidied to "ARTie (Agentic Resume Tailoring)". `url` set to the project site https://artie-sand.vercel.app (verified 200); `lastCommit` refreshed.
+- **index.html:** `<title>` is now "Nathaniel Oliver — Data Science Intern at Wurl", and the no-JS fallback hero paragraph (still the old Math + Econ text) now matches `PROFILE.shortBio`.
+- Bumped the `site.js?v=` cache-bust from 17 to 18.
+- Verified in Chromium: homepage title and intro, the ARTie tile on the homepage, and its card on the projects page with the site link.

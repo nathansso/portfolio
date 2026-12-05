@@ -511,5 +511,7 @@ Every mention of Agos across the site now says the same two things — memory la
 
 - **ARTie (`ats-resume`):** the card still described the retired web app (React/FastAPI, LangGraph, Supabase, epsilon-greedy planner). Blurb, description, and skills now match the repo today: a Claude Code / Codex plugin backed by a local MCP server, where the agent drafts edits and ARTie's deterministic gates refuse anything not backed by evidence in the knowledge graph, against a set rule, or over one page; Tectonic PDF rendering, versioned history, SQLite store, no model calls of its own. Title tidied to "ARTie (Agentic Resume Tailoring)". `url` set to the project site https://artie-sand.vercel.app (verified 200); `lastCommit` refreshed.
 - **index.html:** `<title>` is now "Nathaniel Oliver — Data Science Intern at Wurl", and the no-JS fallback hero paragraph (still the old Math + Econ text) now matches `PROFILE.shortBio`.
-- Bumped the `site.js?v=` cache-bust from 17 to 18.
+- Bumped the `site.js?v=` cache-bust from 17 to 18 (then 19 for the About trim).
 - Verified in Chromium: homepage title and intro, the ARTie tile on the homepage, and its card on the projects page with the site link.
+- **About bio:** opening line trimmed to "working across recommender systems and agentic frameworks"; reinforcement learning and applied ML dropped from the About page only. The homepage intro is unchanged.
+- **Next-Item Prediction with GNNs:** blurb and description rewritten in plainer language: the question, the fair setup (same candidates, Optuna tuning, slice breakdown), the leak the audit found, and the corrected result. The node and edge counts and the training internals were dropped.

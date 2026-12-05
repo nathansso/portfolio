@@ -515,3 +515,9 @@ Every mention of Agos across the site now says the same two things — memory la
 - Verified in Chromium: homepage title and intro, the ARTie tile on the homepage, and its card on the projects page with the site link.
 - **About bio:** opening line trimmed to "working across recommender systems and agentic frameworks"; reinforcement learning and applied ML dropped from the About page only. The homepage intro is unchanged.
 - **Next-Item Prediction with GNNs:** blurb and description rewritten in plainer language: the question, the fair setup (same candidates, Optuna tuning, slice breakdown), the leak the audit found, and the corrected result. The node and edge counts and the training internals were dropped.
+
+### CSE 258 project corrected to amazon-next-purchase
+
+- The CSE 258 card had been built from the private `amazon_cross_category_rec` repo, whose README still described an early cross-category-transfer plan. The assignment's actual task lives in the public `amazon-next-purchase` repo: next-purchase prediction over the full 6.8M-item Amazon catalog.
+- **data/site.js:** project id `amazon-cross-category-rec` → `amazon-next-purchase` (also updated in the M.S. entry's `projectIds`), title "Next-Purchase Prediction Across All of Amazon", `repo` → `amazon-next-purchase`. Blurb, description, and skills rewritten from the repo README: Content-SASRec, a causal transformer over frozen bge-base text and SigLIP 2 image item embeddings, so brand-new items get a vector. Full-catalog test results: hit@50 1.04% vs. 0.92% for the best ID model (paired CIs exclude zero), a tie at hit@10, and 0.41% hit@10 for the content-kNN fusion. The "in progress" framing is gone since the assignment is complete.
+- Bumped the `site.js?v=` cache-bust from 19 to 20.

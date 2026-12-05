@@ -266,7 +266,7 @@ export const EXPERIENCES = [
       "Statistics"
     ],
     "projectIds": [
-      "amazon-cross-category-rec",
+      "amazon-next-purchase",
       "ecommerce-intent"
     ]
   },
@@ -357,32 +357,42 @@ export const EXPERIENCES = [
 // PROJECTS_AUTO_START
 export const PROJECTS = [
   {
-    "id": "amazon-cross-category-rec",
-    "title": "Cross-Category Recommendation on Amazon Reviews",
+    "id": "amazon-next-purchase",
+    "title": "Next-Purchase Prediction Across All of Amazon",
     "category": "graduate",
     "experienceId": "msdsc",
     "course": "CSE 258",
     "date": "2026-12",
     "image": null,
-    "blurb": "Can taste in one Amazon category predict what a user likes in another when the catalogs share no items? Tests whether product-image (VLM) embeddings carry that transfer better than text, on 36.9M reviews and 2.22M items. In progress.",
-    "description": "CSE 258 Assignment 2, in progress. Item-ID recommenders cannot transfer across categories whose catalogs share no items, but content embeddings can; the project asks which content carries the transfer — product images (VLM embeddings), text (titles, descriptions, reviews), or both — and for which category pairs. Prior work on Amazon (UniSRec, Recformer, BLaIR) does this with text; the open angle here is images. Built a reproducible pipeline over the Amazon Reviews 2023 0-core ratings and item metadata for five categories (Video Games, Toys and Games, Movies and TV, CDs and Vinyl, Software): 36.9M reviews on 2.22M items, with the item set defined by metadata, Prime Video streaming listings excluded because they lack usable content, and shared placeholder images flagged so they count as no image. EDA established that every ordered source-to-target pair has at least 5.8K users with five or more source reviews before their first target review (up to 47K for Toys → Video Games); that ID models are weakest exactly where content helps, with 54–76% of items under five reviews and 18–27% of 2022 reviews on newly listed items; and that real product images cover 97–99.6% of items, tail and cold items included, while text coverage is uneven. Next: a fixed temporal evaluation protocol, popularity, SASRec, and BLaIR baselines, then CLIP/SigLIP image embeddings, scored by full-ranking Recall and NDCG@K broken down by item popularity and category pair with paired bootstrap confidence intervals.",
+    "blurb": "Rank all 6.8M Amazon items to predict what a user reviews next. A quarter of next items are too new for ID-based models to score, so Content-SASRec represents each item by frozen text and image embeddings, beating recent popularity and the best ID model at hit@50.",
+    "description": "Given everything a user has reviewed across all 33 Amazon categories, rank the full 6.8M-item catalog to predict what they review next, built on Amazon Reviews 2023 (564M reviews) under the dataset's official time split. Started as the CSE 258 assignment. Under that realistic split, a rolling three-month popularity list beats every classic recommender (BPR, FPMC, item-kNN, SASRec on item IDs): most targets are tail or brand-new items, and a quarter of next items have no interaction history at all, so a model that learns one vector per item ID cannot score them. Content-SASRec closes that gap. It is a 4-layer causal transformer over a user's last 200 actions in which each item is represented by frozen bge-base text and SigLIP 2 image embeddings (PCA-reduced and fused by a learned gate, with a learned vector for a missing view) instead of an ID table, so any item with a title or a photo gets a vector, including one listed yesterday. Each action token also carries category, rating, time gap, calendar, and position; candidates are scored by dot product plus a per-user weight on current popularity, and training uses sampled softmax with logQ correction. Baselines get the same advantages: item2vec vectors trained on every pre-cutoff history except the sampled users, and time-aware popularity features. Evaluation ranks the entire catalog with no sampled negatives for 20,000 test users (51,851 next steps), with paired bootstrap confidence intervals. Content-SASRec beats popularity and the best ID-based model at hit@50 (1.04% vs. 0.92%, paired CIs excluding zero), ties it at hit@10, and keeps improving with more training users where an ID table does not; fusing it with content-based item-kNN gives the best hit@10 (0.41%) and NDCG@10. Item attributes, extra item views, and auxiliary prediction heads did not help. Every run writes a record of its hyperparameters, seed, git commit, and data fingerprints, and headline numbers are averaged over three seeds.",
     "skills": [
       "python",
+      "pytorch",
       "recommender systems",
-      "cross-domain recommendation",
+      "sequential recommendation",
+      "transformers",
+      "sasrec",
       "cold start",
       "multimodal embeddings",
-      "vision-language models",
-      "clip",
+      "siglip",
+      "bge",
       "text embeddings",
-      "pandas",
+      "image embeddings",
+      "item2vec",
+      "bpr",
+      "item-knn",
+      "sampled softmax",
+      "pca",
+      "full-catalog ranking",
+      "bootstrap confidence intervals",
+      "reproducibility",
       "parquet",
-      "exploratory data analysis",
-      "evaluation design",
+      "gpu computing",
       "uv"
     ],
     "url": null,
-    "repo": "amazon_cross_category_rec",
+    "repo": "amazon-next-purchase",
     "lastCommit": "2026-12-05",
     "lockedFields": [
       "description",

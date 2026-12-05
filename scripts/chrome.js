@@ -7,13 +7,12 @@ const PAGES = [
   { id: 'home',      href: 'index.html',    label: 'Home' },
   { id: 'about',     href: 'about.html',    label: 'About' },
   { id: 'projects',  href: 'projects.html', label: 'Projects' },
-  { id: 'resume',    href: 'resume.html',   label: 'Resume', resume: true },
 ];
 
 export function renderNav(currentId) {
   const links = PAGES.map(p => `
     <li>
-      <a class="nav-link${p.resume ? ' is-resume' : ''}"
+      <a class="nav-link"
          href="${p.href}"
          ${p.id === currentId ? 'aria-current="page"' : ''}>
         ${p.label}

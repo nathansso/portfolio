@@ -526,3 +526,11 @@ Every mention of Agos across the site now says the same two things — memory la
 
 - **index.html:** `FEATURED_IDS` changed from Atrium, RollAway, ARTie to Next-Purchase Prediction Across All of Amazon, Next-Item Prediction with GNNs, ARTie. Per the user, the hackathon projects come off Selected work; they stay on the projects page. Diginetica fills the third slot so the three-column strip stays full.
 - Verified in Chromium: the strip renders the three new tiles in order.
+
+### Resume page removed
+
+- Deleted `resume.html` and `resume.pdf`, the `resume` entry in `scripts/chrome.js` (plus its `is-resume` class hook), and the `.nav-link.is-resume` rules in `styles/tokens.css`. The nav is now Home / About / Projects.
+- `Nathaniel Oliver Resume - 5_18_26.docx` / `.pdf` were tracked at the repo root, so GitHub Pages served them too. They are untracked now (`git rm --cached`) and ignored via `.gitignore`; the local files are kept.
+- README page table and CLAUDE.md page list no longer mention `resume.html`.
+- Bumped `chrome.js?v=` from 1 to 2 so browsers pick up the new nav.
+- Verified in Chromium: nav links on every page are Home, About, Projects; no remaining links to resume files; no console errors.

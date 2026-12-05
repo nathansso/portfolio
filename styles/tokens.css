@@ -250,8 +250,6 @@ p + p { margin-top: var(--sp-3); }
 .nav-link[aria-current="page"] { color: var(--ink-strong); }
 .nav-link[aria-current="page"]::before { color: var(--accent); }
 
-.nav-link.is-resume { opacity: 0.55; }
-.nav-link.is-resume:hover { opacity: 1; }
 
 /* Theme toggle */
 .theme-toggle {

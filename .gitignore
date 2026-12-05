@@ -4,3 +4,6 @@ node_modules/
 .claude/
 __pycache__/
 *.pyc
+
+# Personal resume source files: kept locally, not published
+Nathaniel Oliver Resume*

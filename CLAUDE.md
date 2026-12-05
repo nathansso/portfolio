@@ -30,7 +30,7 @@ There is no test framework. The "test" for UI changes is to serve the site local
 
 **Design tokens** — `styles/tokens.css` holds all colors, type, spacing, radii, and base components (`.btn`, `.chip`, `.badge`, `.container`, `.nav`, `.footer`). Light + dark variants both defined; toggle persists in `localStorage` under `nso-theme`.
 
-**Pages** — flat at repo root: `index.html`, `about.html`, `projects.html`, `resume.html`. No build step. Each page has its own page-specific `<style>` block but pulls primitives from `tokens.css`.
+**Pages** — flat at repo root: `index.html`, `about.html`, `projects.html`. No build step. Each page has its own page-specific `<style>` block but pulls primitives from `tokens.css`.
 
 **Legacy scripts** — `scripts/sync-projects.js` and `scripts/infer_skills.py` are unused by the live site but kept for the user's external data-sync workflow (`npm run sync`). They no longer write to anything the site reads.
 

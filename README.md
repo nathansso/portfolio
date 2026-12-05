@@ -19,7 +19,6 @@ Vanilla HTML, CSS, and JavaScript (ES modules). No framework, no bundler, no bui
 | `index.html` | `/` | Hero, contact pills, featured project tiles, activity widget |
 | `about.html` | `/about` | Sticky bio sidebar + scrollable experience timeline with category filter |
 | `projects.html` | `/projects` | Full project grid with multi-select category filter and skill search |
-| `resume.html` | `/resume` | Rendered one-page resume with print/PDF download |
 
 ---
 

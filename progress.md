@@ -521,3 +521,8 @@ Every mention of Agos across the site now says the same two things — memory la
 - The CSE 258 card had been built from the private `amazon_cross_category_rec` repo, whose README still described an early cross-category-transfer plan. The assignment's actual task lives in the public `amazon-next-purchase` repo: next-purchase prediction over the full 6.8M-item Amazon catalog.
 - **data/site.js:** project id `amazon-cross-category-rec` → `amazon-next-purchase` (also updated in the M.S. entry's `projectIds`), title "Next-Purchase Prediction Across All of Amazon", `repo` → `amazon-next-purchase`. Blurb, description, and skills rewritten from the repo README: Content-SASRec, a causal transformer over frozen bge-base text and SigLIP 2 image item embeddings, so brand-new items get a vector. Full-catalog test results: hit@50 1.04% vs. 0.92% for the best ID model (paired CIs exclude zero), a tie at hit@10, and 0.41% hit@10 for the content-kNN fusion. The "in progress" framing is gone since the assignment is complete.
 - Bumped the `site.js?v=` cache-bust from 19 to 20.
+
+### Homepage Selected work: hackathon projects out, next-purchase in
+
+- **index.html:** `FEATURED_IDS` changed from Atrium, RollAway, ARTie to Next-Purchase Prediction Across All of Amazon, Next-Item Prediction with GNNs, ARTie. Per the user, the hackathon projects come off Selected work; they stay on the projects page. Diginetica fills the third slot so the three-column strip stays full.
+- Verified in Chromium: the strip renders the three new tiles in order.

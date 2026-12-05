@@ -1052,8 +1052,8 @@
       ).join('');
     }
 
-    // Selected projects — curated 3 (Bike Cambridge removed per user)
-    const FEATURED_IDS = ['atrium', 'rollaway', 'ats-resume'];
+    // Selected projects — curated 3, no hackathon projects (per user)
+    const FEATURED_IDS = ['amazon-next-purchase', 'diginetica-ecomm', 'ats-resume'];
     const map = Object.fromEntries(PROJECTS.map(p => [p.id, p]));
     const featured = FEATURED_IDS.map(id => map[id]).filter(Boolean);
 

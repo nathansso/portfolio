@@ -50,7 +50,7 @@ export const PROFILE = {
     }
   ],
   "bio": "I'm a Data Science Intern at **Wurl** and an M.S. Data Science student at **UC San Diego**, working across recommender systems and agentic frameworks.\n\nAt Wurl I work on entity resolution for FAST and live TV streaming: recognizing when records from different sources describe the same content.\n\nBefore Wurl I was an AI Engineer at **Agos**, where I built an evaluation benchmark for process mining from screen recordings. Before that I was at **IDX Exchange**, building streaming ETL and an XGBoost model for California home prices that held a 7.74% median error on 200K+ listings across scheduled retrains.",
-  "shortBio": "Data Science Intern at **Wurl** and M.S. Data Science student at **UC San Diego**. Working across recommender systems, agentic frameworks, reinforcement learning, and applied machine learning.",
+  "shortBio": "Data Science Intern at **Wurl** and M.S. Data Science student at **UC San Diego**. Working across recommender systems, graph ML, applied deep learning, and agentic AI.",
   "currently": "Entity resolution for streaming TV at **Wurl** · MS Data Science at **UCSD**"
 };
 
@@ -150,17 +150,13 @@ export const EXPERIENCES = [
   {
     "id": "agos",
     "category": "work",
-    "title": "AI Engineer",
+    "title": "AI Engineering Intern",
     "org": "Agos",
-    "location": "San Francisco, CA",
+    "location": "San Francisco, CA · Remote",
     "start": "2026-08",
     "end": "2026-10",
-    "blurb": "An evaluation benchmark for process mining from screen recordings: can a model watch work being done and recover the business process behind it, accurately and provably enough that the score means something?",
-    "bullets": [
-      "Built an evaluation benchmark for process mining from screen recordings: a multimodal pipeline over video, browser, and accessibility evidence that recovers a business process, scored blind under a six-way evidence-lane ablation.",
-      "Engineered a multi-agent synthetic-data pipeline: blinded agents author seeded cases that separate agents execute against sandboxed mock surfaces, yielding recordings with derived, digest-chained ground truth.",
-      "Built a deterministic scoring harness (no model calls, byte-identical reports) that grades a run by matching the reconstructed process against sealed ground truth, crediting only supported claims and distinguishing abstention from error."
-    ],
+    "blurb": "Built an evaluation benchmark for process mining from screen recordings: a multimodal pipeline that recovers a business process from video, browser, and accessibility data, graded by a deterministic scoring harness.",
+    "bullets": [],
     "skills": [
       "Python",
       "Process mining",
@@ -172,19 +168,34 @@ export const EXPERIENCES = [
     "projectIds": []
   },
   {
-    "id": "idx",
+    "id": "idx-senior",
     "category": "internship",
     "title": "Senior Data Science Intern",
     "org": "IDX Exchange",
     "location": "Remote",
-    "start": "2026-01",
+    "start": "2026-06",
     "end": "2026-08",
-    "blurb": "Predictive modeling for real-estate pricing. \nBuilding ETL pipelines, training and evaluating gradient boosted models, and translating results into product-ready insights for a proptech team.",
-    "bullets": [
-      "Predictive modeling on California MLS data; XGBoost regression for single-family home valuation.",
-      "ETL pipelines preparing 100K+ property records for downstream training.",
-      "Cross-functional collaboration on model evaluation and visualization for a proptech product."
+    "blurb": "Built the AWS MLOps pipeline behind weekly model retraining: CRMLS data ingestion into SageMaker Feature Store, scheduled retrains, and production serving.",
+    "bullets": [],
+    "skills": [
+      "Python",
+      "AWS",
+      "SageMaker",
+      "Glue",
+      "MLOps"
     ],
+    "projectIds": []
+  },
+  {
+    "id": "idx",
+    "category": "internship",
+    "title": "Data Science Intern",
+    "org": "IDX Exchange",
+    "location": "Remote",
+    "start": "2026-01",
+    "end": "2026-05",
+    "blurb": "Built an XGBoost model for California single-family home prices on ~94K MLS sales, reaching 7.62% median absolute percent error and holding steady across rolling monthly holdouts.",
+    "bullets": [],
     "skills": [
       "Python",
       "XGBoost",
@@ -199,18 +210,14 @@ export const EXPERIENCES = [
   {
     "id": "econ-gray",
     "category": "research",
-    "title": "Research Assistant — Cohabitation & Census",
+    "title": "Undergraduate Research Assistant",
     "org": "UCSD Department of Economics",
     "advisor": "Andre Gray, PhD '26",
     "location": "La Jolla, CA",
     "start": "2025-03",
     "end": "2025-07",
-    "blurb": "Aggregated and analyzed census and immigration data (UMPS, USCIS) to investigate cohabitation trends across diverse populations in major US metros, 2007–2024.",
-    "bullets": [
-      "Time-series and breakpoint analysis identifying statistically significant structural changes.",
-      "Regression analysis to surface the most important demographic factors.",
-      "Collaborated with graduate and post-graduate researchers on reproducible analysis pipelines."
-    ],
+    "blurb": "Analyzed census and immigration data with regression and breakpoint analysis to study cohabitation trends across U.S. metro areas.",
+    "bullets": [],
     "skills": [
       "Python",
       "R",
@@ -223,17 +230,13 @@ export const EXPERIENCES = [
   {
     "id": "econ-refugee",
     "category": "research",
-    "title": "Research Assistant — Refugee Camps & Local Economies",
+    "title": "Undergraduate Research Assistant",
     "org": "UCSD Department of Economics",
     "location": "La Jolla, CA",
     "start": "2024-01",
     "end": "2024-03",
-    "blurb": "Investigated effects of refugee camps on local wages and crop prices in Sub-Saharan Africa, sourcing UN/UNHCR datasets and applying difference-in-differences over geospatial segments.",
-    "bullets": [
-      "Sourced and tidied large UN/UNHCR economic and geospatial datasets.",
-      "Segmented farmers in QGIS based on proximity to refugee camps.",
-      "Applied DiD analysis on historical pricing data in Stata."
-    ],
+    "blurb": "Studied how refugee camps affect local wages and crop prices in Sub-Saharan Africa using geospatial and economic data.",
+    "bullets": [],
     "skills": [
       "R",
       "Stata",
@@ -296,17 +299,13 @@ export const EXPERIENCES = [
   {
     "id": "slbo",
     "category": "other",
-    "title": "Financial Assistant / Student Lead",
+    "title": "Financial Assistant",
     "org": "UCSD Student Life Business Office",
     "location": "La Jolla, CA",
     "start": "2023-09",
     "end": "2025-06",
-    "blurb": "Promoted to Student Lead. Trained a team of 3, built curriculum for accounting/event-planning tools, and supported 450+ student organizations with invoicing and account management.",
-    "bullets": [
-      "Trained and managed 3 student workers; built onboarding curriculum.",
-      "Prepared invoices and purchase orders; managed account balances for 450+ orgs.",
-      "PaymentWorks, Concur, IBM Cognos, and other UCSD financial systems."
-    ],
+    "blurb": "Handled invoices and purchase orders for event funding across 400+ student organizations and helped train a team of 3.",
+    "bullets": [],
     "skills": [
       "Excel",
       "IBM Cognos",
@@ -317,17 +316,13 @@ export const EXPERIENCES = [
   {
     "id": "aquatics",
     "category": "other",
-    "title": "Aquatics Manager",
-    "org": "Campbell Community Center",
+    "title": "Manager",
+    "org": "Campbell Community Center Aquatics",
     "location": "Campbell, CA",
     "start": "2019-06",
     "end": "2022-08",
-    "blurb": "Managed City of Campbell Aquatics — 50+ lifeguards and the Wave Swim Team. Developed competitive swim programs, scheduling, and membership management.",
-    "bullets": [
-      "Trained and managed 50+ lifeguards; scheduled swim-team practices.",
-      "Project-management strategies applied to programming and operations.",
-      "Excel and CivicRec for scheduling and membership management."
-    ],
+    "blurb": "Managed City of Campbell Aquatics, leading a team of 50 lifeguards and the Wave Swim team.",
+    "bullets": [],
     "skills": [
       "Project Management",
       "Team Leadership",

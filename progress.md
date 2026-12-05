@@ -534,3 +534,15 @@ Every mention of Agos across the site now says the same two things — memory la
 - README page table and CLAUDE.md page list no longer mention `resume.html`.
 - Bumped `chrome.js?v=` from 1 to 2 so browsers pick up the new nav.
 - Verified in Chromium: nav links on every page are Home, About, Projects; no remaining links to resume files; no console errors.
+
+### Experience entries matched to LinkedIn
+
+- **data/site.js — EXPERIENCES**, simplified to the one-line descriptions drafted for LinkedIn, with bullets removed:
+  - Agos: title "AI Engineering Intern", location "San Francisco, CA · Remote".
+  - IDX Exchange split into two entries as on LinkedIn: `idx` is now Data Science Intern, Jan–May 2026 (price model, still linked to `ca-real-estate`), and a new `idx-senior` covers Senior Data Science Intern, Jun–Aug 2026 (AWS MLOps pipeline).
+  - Both research assistantships are titled "Undergraduate Research Assistant"; Financial Assistant and Manager (Campbell Community Center Aquatics) match LinkedIn titles.
+  - Wurl and the education entries are unchanged.
+- **PROFILE.shortBio** (homepage intro) and its no-JS fallback: "Working across recommender systems, graph ML, applied deep learning, and agentic AI."
+- The About page bio was deliberately left unchanged, per the user.
+- Bumped the `site.js?v=` cache-bust from 20 to 21.
+- Verified in Chromium: About timeline shows 10 entries with the new titles, dates, and descriptions; homepage intro updated; no console errors.
